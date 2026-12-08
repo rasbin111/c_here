@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 
 #define DICT_SIZE 7
@@ -10,7 +9,6 @@ typedef struct {
 } dict;
 
 void insert(dict *d1, int key) {
-  // Check if key already exists
   for (int i = 0; i < d1->size; i++) {
     if (d1->keys[i] == key) {
       d1->values[i]++;
