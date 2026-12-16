@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#define ARR_LEN 7
+#define ARR_LEN 4
 
 void merge(int numbers[], int left, int mid, int right) {
   int n1 = mid - left + 1;
@@ -41,9 +41,17 @@ void merge(int numbers[], int left, int mid, int right) {
   }
 }
 
-void merge_sort(int numbers[], int left, int right) {
+void merge_sort(int numbers[], int left,
+                int right) { // 2, 1, 3, 6 l=0 r=3
+                             // 2, 1 l=0, r=1
+                             // 1, l=0, r=0
+                             // 2, l=1, r=1
+                             // 3, 6, l=2, r=3
+                             // 3 l=2, r=2
+                             // 6, l=3, r=3
+                             // merge()
   if (left < right) {
-    int mid = (left + right) / 2;
+    int mid = (left + right) / 2; // m = 0
     merge_sort(numbers, left, mid);
     merge_sort(numbers, mid + 1, right);
     merge(numbers, left, mid, right);
@@ -58,7 +66,7 @@ void print_array(int numbers[]) {
 }
 
 int main() {
-  int numbers[ARR_LEN] = {2, 1, 3, 6, 7, 2, 10};
+  int numbers[ARR_LEN] = {2, 1, 3, 6};
 
   print_array(numbers);
   merge_sort(numbers, 0, ARR_LEN - 1);
